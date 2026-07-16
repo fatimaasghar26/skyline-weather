@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline — Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Animated horizon: sun/moon arc, redrawn by JS based on live sunrise/sunset -->
+  <div class="horizon" id="horizon">
+    <svg id="horizonSvg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+      <path id="arcPath" d="M -20 110 Q 200 -40 420 110" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" opacity="0.35"/>
+      <circle id="arcBody" r="7" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◐</span>
+        <span class="brand-name">Skyline</span>
+      </div>
+
+      <div class="controls">
+        <button id="unitToggle" class="pill-btn" type="button" aria-label="Toggle temperature unit">°C</button>
+        <button id="themeToggle" class="pill-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="geoBtn" class="pill-btn" type="button" aria-label="Use current location">⌖</button>
+      </div>
+    </header>
+
+    <form id="searchForm" class="search-row" autocomplete="off">
+      <input
+        id="cityInput"
+        type="text"
+        name="city"
+        placeholder="Search a city — e.g. Lahore, Tokyo, Oslo"
+        aria-label="City name"
+      />
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <div id="recentRow" class="recent-row" aria-label="Recent searches"></div>
+
+    <main id="mainContent">
+
+      <!-- Loading state -->
+      <div id="loadingState" class="state-panel" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Reading the sky…</p>
+      </div>
+
+      <!-- Error state -->
+      <div id="errorState" class="state-panel error" hidden>
+        <p id="errorMessage">City not found.</p>
+      </div>
+
+      <!-- Empty / first-load state -->
+      <div id="emptyState" class="state-panel empty">
+        <p>Search a city or use your location to see live conditions.</p>
+      </div>
+
+      <!-- Current weather hero -->
+      <section id="currentCard" class="hero-card" hidden>
+        <div class="hero-top">
+          <div class="hero-location">
+            <h1 id="cityName">—</h1>
+            <p id="countryName" class="muted"></p>
+            <p id="dateTime" class="mono muted small"></p>
+          </div>
+          <div class="hero-icon">
+            <img id="weatherIcon" src="" alt="" width="72" height="72" />
+            <p id="conditionText" class="condition-text"></p>
+          </div>
+        </div>
+
+        <div class="hero-temp">
+          <span id="tempValue">--</span><span class="temp-unit">°</span>
+        </div>
+        <p id="feelsLike" class="muted">Feels like --°</p>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label mono">Humidity</span>
+            <span id="humidity" class="stat-value mono">--%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label mono">Wind</span>
+            <span id="wind" class="stat-value mono">-- km/h</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label mono">Sunrise</span>
+            <span id="sunrise" class="stat-value mono">--:--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label mono">Sunset</span>
+            <span id="sunset" class="stat-value mono">--:--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label mono">UV Index</span>
+            <span id="uvIndex" class="stat-value mono">--</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label mono">Air Quality</span>
+            <span id="airQuality" class="stat-value mono">--</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-day forecast -->
+      <section id="forecastSection" class="forecast" hidden>
+        <h2 class="section-title">Next 5 days</h2>
+        <div id="forecastRow" class="forecast-row"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p class="mono small muted">Data via WeatherAPI.com · Built by Fatima · CloudExify Week 5</p>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
