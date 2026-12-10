@@ -115,7 +115,9 @@ async function fetchWeather(query) {
 
   try {
     const response = await fetch(url);
-    const data = await response.json();
+    const data = await response.json().catch(() => {
+      throw new Error("Weather service is unavailable. Try again later.");
+    });
 
     if (!response.ok) {
       const message = data?.error?.message || "Something went wrong fetching weather data.";
@@ -136,6 +138,12 @@ async function fetchWeather(query) {
 }
 
 // Rendering
+
+// WeatherAPI sends "YYYY-MM-DD H:MM" before 10 am; Date needs a two-digit hour.
+function toIsoLocal(localtime) {
+  const [date, time] = localtime.split(" ");
+  return `${date}T${time.padStart(5, "0")}`;
+}
 
 function renderWeather(data) {
   const { location, current, forecast } = data;
@@ -178,6 +186,9 @@ function renderWeather(data) {
 
 function renderForecast(days) {
   els.forecastRow.innerHTML = "";
+  // The free plan can return fewer days than requested.
+  document.querySelector("#forecastSection .section-title").textContent =
+    days.length === 1 ? "Today" : `Next ${days.length} days`;
   days.forEach((d) => {
     const max = state.unit === "c" ? d.day.maxtemp_c : d.day.maxtemp_f;
     const min = state.unit === "c" ? d.day.mintemp_c : d.day.mintemp_f;
@@ -230,13 +241,15 @@ function applyConditionTheme(code, isDay) {
 // Positions a dot on the horizon arc based on progress from sunrise to sunset
 
 function updateHorizon(astro, localtime) {
-  const now = new Date(localtime.replace(" ", "T"));
+  const now = new Date(toIsoLocal(localtime));
   const today = localtime.split(" ")[0];
 
   const sunrise = parseAstroTime(today, astro.sunrise);
   const sunset = parseAstroTime(today, astro.sunset);
 
   let progress = (now - sunrise) / (sunset - sunrise);
+  // Polar regions can report "No sunrise" / "No sunset".
+  if (!Number.isFinite(progress)) progress = 0.5;
   progress = Math.max(0, Math.min(1, progress));
 
   const path = els.arcPath;
@@ -266,7 +279,7 @@ function airQualityLabel(index) {
 }
 
 function formatDateTime(localtime) {
-  const d = new Date(localtime.replace(" ", "T"));
+  const d = new Date(toIsoLocal(localtime));
   return d.toLocaleString(undefined, {
     weekday: "long",
     month: "short",
