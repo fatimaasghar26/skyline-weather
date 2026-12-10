@@ -46,6 +46,7 @@
 [data-cond="snow"]   { --accent: #6FA3C9; --bg-a: #EAF1F6; --bg-b: #FFFFFF; }
 [data-cond="storm"]  { --accent: #4A4E6E; --bg-a: #C3C4D6; --bg-b: #EDEEF2; }
 [data-cond="night"]  { --accent: #8B7FD1; --bg-a: #232A42; --bg-b: #12161D; }
+[data-cond="night"] .brand { color: #ECEEF3; }
 
 [data-theme="dark"][data-cond="sunny"] { --bg-a: #3A3320; --bg-b: #12161D; }
 [data-theme="dark"][data-cond="rain"]  { --bg-a: #1B2530; --bg-b: #12161D; }
