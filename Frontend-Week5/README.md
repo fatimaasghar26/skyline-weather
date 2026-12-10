@@ -1,7 +1,5 @@
 # Skyline — Weather Dashboard
 
-**Live:** https://skyline-weather-gray.vercel.app
-
 A responsive weather dashboard built with vanilla HTML5, CSS3, and JavaScript (ES6+). Fetches live conditions and a 5-day forecast from [WeatherAPI.com](https://www.weatherapi.com/), with a signature horizon indicator that tracks the sun's position across the day based on real sunrise/sunset data.
 
 ## Features
